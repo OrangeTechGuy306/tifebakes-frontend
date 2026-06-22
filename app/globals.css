@@ -1,26 +1,158 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: 40 40% 98%;      /* #FDFBF7 Warm off-white */
+    --foreground: 20 40% 12%;      /* #281D17 Deep chocolate brown */
+    
+    --card: 0 0% 100%;             /* Pure White */
+    --card-foreground: 20 40% 12%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 40% 12%;
+    
+    --primary: 38 92% 50%;         /* #F59E0B Amber-500 */
+    --primary-foreground: 20 40% 12%;
+    
+    --secondary: 25 76% 31%;       /* #92400E Amber-800 */
+    --secondary-foreground: 40 40% 98%;
+    
+    --accent: 45 93% 90%;          /* #FEF3C7 Amber-100 */
+    --accent-foreground: 25 76% 31%;
+    
+    --muted: 30 20% 92%;
+    --muted-foreground: 25 15% 45%;
+    
+    --border: 30 20% 88%;
+    --input: 30 20% 88%;
+    --ring: 38 92% 50%;
+    
+    --radius: 0.75rem;
+    
+    --success: 142 76% 45%;       /* #22C55E */
+    --danger: 0 84% 60%;          /* #EF4444 */
+  }
+
+  .dark {
+    --background: 30 40% 3%;      /* #0B0804 Deep chocolate black */
+    --foreground: 40 20% 95%;      /* Creamy white text */
+    
+    --card: 28 35% 8%;             /* #161109 Warm dark brown card */
+    --card-foreground: 40 20% 95%;
+    
+    --popover: 28 35% 8%;
+    --popover-foreground: 40 20% 95%;
+    
+    --primary: 38 92% 50%;         /* #F59E0B Amber-500 */
+    --primary-foreground: 30 40% 3%;
+    
+    --secondary: 35 90% 45%;       /* Gold Accent */
+    --secondary-foreground: 40 20% 95%;
+    
+    --accent: 25 60% 15%;          /* Dark warm highlight */
+    --accent-foreground: 38 92% 55%;
+    
+    --muted: 28 20% 14%;
+    --muted-foreground: 30 10% 70%;
+    
+    --border: 28 20% 18%;          /* Dark warm borders */
+    --input: 28 20% 18%;
+    --ring: 38 92% 50%;
+    
+    --success: 142 76% 40%;
+    --danger: 0 84% 55%;
   }
 }
 
+@theme {
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  
+  --color-success: hsl(var(--success));
+  --color-danger: hsl(var(--danger));
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+/* Glassmorphism helpers */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.dark .glass-panel {
+  background: rgba(22, 17, 9, 0.65);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Custom Scrollbar override for POS & Lists */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(146, 64, 14, 0.2);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(245, 158, 11, 0.15);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(146, 64, 14, 0.4);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 158, 11, 0.3);
+}
+
+/* Hide default scrollbars for clean tabs */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Kanban board visual styling */
+.kanban-column {
+  min-height: calc(100vh - 280px);
 }
